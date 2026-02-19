@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelAI - Due Diligence Intelligence</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <h1>SentinelAI</h1>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="entityInput" 
+                    placeholder="Enter entity name to analyze..."
+                    autocomplete="off"
+                >
+                <button id="analyzeBtn" class="btn-primary">
+                    <span class="btn-text">Analyze</span>
+                    <span class="btn-loader"></span>
+                </button>
+            </div>
+            
+            <div class="quick-examples">
+                <button class="example-chip" data-entity="OpenAI">OpenAI</button>
+                <button class="example-chip" data-entity="Anthropic">Anthropic</button>
+                <button class="example-chip" data-entity="Stripe">Stripe</button>
+                <button class="example-chip" data-entity="Coinbase">Coinbase</button>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state hidden">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Analyzing...</p>
+        </div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <!-- Risk Score -->
+            <div class="risk-card">
+                <div class="risk-header">
+                    <h2 id="entityName"></h2>
+                    <button id="exportBtn" class="btn-export">Export</button>
+                </div>
+                
+                <div class="risk-display">
+                    <div class="risk-circle">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" class="circle-bg"></circle>
+                            <circle cx="60" cy="60" r="54" class="circle-progress" id="riskCircle"></circle>
+                        </svg>
+                        <div class="risk-value">
+                            <span id="riskScore">0.0</span>
+                            <span class="risk-label">/ 10</span>
+                        </div>
+                    </div>
+                    
+                    <div class="risk-info">
+                        <div class="risk-badge" id="riskLevelBadge">
+                            <span id="riskLevel">UNKNOWN</span>
+                        </div>
+                        <p id="riskSummary" class="risk-summary"></p>
+                    </div>
+                </div>
+
+                <div class="confidence">
+                    <span class="confidence-label">Confidence</span>
+                    <div class="confidence-bar">
+                        <div id="confidenceBar" class="confidence-fill"></div>
+                    </div>
+                    <span id="confidenceValue">0%</span>
+                </div>
+            </div>
+
+            <!-- Risk Breakdown -->
+            <div class="card">
+                <h3>Risk Breakdown</h3>
+                <div id="riskBreakdown" class="breakdown-grid"></div>
+            </div>
+
+            <!-- Signals -->
+            <div class="signals-grid">
+                <div class="card">
+                    <h3>Positive Signals</h3>
+                    <div id="positiveSignals" class="signals-list"></div>
+                </div>
+                
+                <div class="card">
+                    <h3>Risk Indicators</h3>
+                    <div id="negativeSignals" class="signals-list"></div>
+                </div>
+            </div>
+
+            <!-- Contradictions -->
+            <div id="contradictionsCard" class="card hidden">
+                <h3>Contradictions</h3>
+                <div id="contradictionsList" class="contradictions-list"></div>
+            </div>
+
+            <!-- Recommendation -->
+            <div class="card recommendation">
+                <h3>Recommendation</h3>
+                <p id="recommendation"></p>
+            </div>
+
+            <!-- Sources -->
+            <div class="card sources">
+                <h3>Sources</h3>
+                <div id="sourcesList" class="sources-list"></div>
+            </div>
+        </section>
+
+        <!-- Error State -->
+        <div id="errorState" class="error-state hidden">
+            <div class="error-icon">⚠</div>
+            <h3>Analysis Failed</h3>
+            <p id="errorMessage"></p>
+            <button id="retryBtn" class="btn-primary">Retry</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
